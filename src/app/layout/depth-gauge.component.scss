@@ -1,0 +1,79 @@
+:host {
+  display: none;
+
+  @media (width > 960px) {
+    display: block;
+    position: fixed;
+    z-index: 20;
+    top: 9rem;
+    bottom: 6rem;
+    right: 0.75rem;
+    width: 3rem;
+    pointer-events: none;
+  }
+}
+
+.gauge {
+  position: relative;
+  height: 100%;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgb(169 200 210 / 0.35);
+  }
+}
+
+.gauge__tick,
+.gauge__now {
+  position: absolute;
+  transform: translateY(-50%);
+  font: 500 0.75rem/1 var(--body-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    height: 1px;
+  }
+}
+
+.gauge__tick {
+  // Marcas à direita da linha.
+  left: 0;
+  padding-left: 0.75rem;
+  color: rgb(169 200 210 / 0.55);
+  transition: color 0.3s;
+
+  &::after {
+    left: 0;
+    width: 0.45rem;
+    background: currentColor;
+  }
+
+  &--passed {
+    color: var(--mist);
+  }
+}
+
+.gauge__now {
+  // Profundidade atual à esquerda da linha, para não encostar nas marcas.
+  right: 100%;
+  padding-right: 1.2rem;
+  color: var(--glow);
+  font-weight: 700;
+  transition: top 0.15s linear;
+
+  &::after {
+    right: 0;
+    width: 0.9rem;
+    background: var(--glow);
+    box-shadow: 0 0 8px var(--glow);
+  }
+}

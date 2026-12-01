@@ -1,0 +1,129 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+  color: var(--glow);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+
+  .page__lead {
+    max-width: 640px;
+  }
+}
+
+.head__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.level {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--abyss);
+
+  &--iniciante { background: var(--level-iniciante); }
+  &--intermediario { background: var(--level-intermediario); }
+  &--avancado { background: var(--level-avancado); }
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1px;
+  margin-bottom: 3rem;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.fact {
+  padding: 1.1rem 1.25rem;
+  background: rgb(6 36 58 / 0.92);
+
+  dt {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--text-light);
+  }
+
+  dd {
+    margin-top: 0.35rem;
+    font-size: 1.15rem;
+    color: var(--white);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.columns {
+  display: grid;
+  gap: 3rem;
+
+  @media (width > 900px) {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+
+.block-title {
+  margin-bottom: 0.5rem;
+  font-family: var(--header-font);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--white);
+
+  &--spaced {
+    margin-top: 2rem;
+  }
+}
+
+.hint {
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+.highlights {
+  display: grid;
+  gap: 0.75rem;
+  padding-left: 1.2rem;
+  color: var(--text-light);
+  line-height: 1.6;
+
+  li::marker {
+    color: var(--glow);
+  }
+}
+
+.posts {
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--glow);
+  }
+}
+
+.disclaimer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  color: var(--text-light);
+}

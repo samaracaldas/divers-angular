@@ -1,0 +1,44 @@
+<div class="page section__container">
+  <header class="page__head">
+    <p class="section__subheader">BLOG</p>
+    <h1 class="section__header">Tudo o que aprendemos debaixo d'água</h1>
+  </header>
+
+  <form class="filters" [formGroup]="form" role="search" (submit)="$event.preventDefault()">
+    <div class="filters__search">
+      <label for="blog-search" class="visually-hidden">Buscar nos posts</label>
+      <app-icon name="search" />
+      <input id="blog-search" type="search" formControlName="query" placeholder="Buscar nos posts" autocomplete="off" />
+    </div>
+
+    <div class="filters__chips" role="group" aria-label="Filtrar por categoria">
+      <button type="button" class="chip" [attr.aria-pressed]="form.controls.category.value === null"
+              (click)="selectCategory(null)">Todos</button>
+      @for (c of categories; track c) {
+        <button type="button" class="chip" [attr.aria-pressed]="form.controls.category.value === c"
+                (click)="selectCategory(c)">{{ labels[c] }}</button>
+      }
+    </div>
+  </form>
+
+  <p class="results-count" role="status">
+    @if (results().length === total) {
+      {{ total }} posts
+    } @else {
+      {{ results().length }} de {{ total }} posts
+    }
+  </p>
+
+  @if (results().length) {
+    <ul class="grid">
+      @for (post of results(); track post.slug) {
+        <li><app-post-card [post]="post" /></li>
+      }
+    </ul>
+  } @else {
+    <div class="empty">
+      <p>Nenhum post com esse filtro.</p>
+      <button type="button" class="chip" (click)="clear()">Limpar filtros</button>
+    </div>
+  }
+</div>

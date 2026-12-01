@@ -1,0 +1,37 @@
+<form class="newsletter" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <h2 class="newsletter__title">Um post por mês, sem spam</h2>
+
+  <div class="newsletter__field">
+    <label for="nl-email">E-mail</label>
+    <input
+      id="nl-email"
+      type="email"
+      autocomplete="email"
+      formControlName="email"
+      placeholder="voce@exemplo.com"
+      [attr.aria-invalid]="emailError ? true : null"
+      [attr.aria-describedby]="emailError ? 'nl-email-error' : null"
+    />
+    @if (emailError; as error) {
+      <p id="nl-email-error" class="newsletter__error">{{ error }}</p>
+    }
+  </div>
+
+  <div class="newsletter__field">
+    <label for="nl-interest">Assunto preferido</label>
+    <select id="nl-interest" formControlName="interest">
+      <option value="tudo">Tudo</option>
+      @for (c of categories; track c) {
+        <option [value]="c">{{ labels[c] }}</option>
+      }
+    </select>
+  </div>
+
+  <button type="submit" class="newsletter__submit">Quero receber</button>
+
+  <p class="newsletter__status" role="status">
+    @if (sentTo(); as email) {
+      Pronto, {{ email }} entraria na lista. Isto é uma demonstração: nenhum e-mail é enviado.
+    }
+  </p>
+</form>

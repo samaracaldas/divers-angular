@@ -1,0 +1,227 @@
+.post,
+.related {
+  max-width: var(--max-width);
+  margin: auto;
+  padding: 0 1.5rem;
+
+  @media (width > 960px) {
+    padding-right: 5rem;
+  }
+}
+
+.post {
+  padding-top: 8rem;
+  padding-bottom: 4rem;
+}
+
+.post__head {
+  display: grid;
+  gap: 2.5rem;
+  align-items: end;
+  margin-bottom: 4rem;
+
+  @media (width > 900px) {
+    grid-template-columns: 1fr 340px;
+    gap: 4rem;
+  }
+}
+
+.post__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+  color: var(--mist);
+
+  &:hover {
+    color: var(--glow);
+  }
+}
+
+.post__category {
+  display: block;
+  width: fit-content;
+}
+
+.post__title {
+  margin: 0.25rem 0 1.25rem;
+  font: 300 clamp(2.4rem, 6vw, 4.5rem)/1.02 var(--header-font);
+  letter-spacing: -0.03em;
+}
+
+.post__lead {
+  max-width: 640px;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #dcecef;
+}
+
+.post__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--mist);
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+}
+
+.post__cover {
+  display: block;
+  max-width: 340px;
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  @media (width <= 900px) {
+    max-width: 260px;
+  }
+}
+
+.post__layout {
+  display: grid;
+  gap: 2.5rem;
+
+  @media (width > 960px) {
+    grid-template-columns: 200px minmax(0, 700px);
+    gap: 4rem;
+  }
+}
+
+// Índice com uma linha de "luz" na lateral, como na prévia.
+.toc {
+  align-self: start;
+  position: relative;
+  padding-left: 1.4rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.25rem;
+    bottom: 0.25rem;
+    width: 1px;
+    background: var(--line);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.25rem;
+    height: 2.2rem;
+    width: 2px;
+    background: var(--glow);
+    box-shadow: 0 0 10px var(--glow);
+  }
+
+  @media (width > 960px) {
+    position: sticky;
+    top: 2rem;
+  }
+
+  ol {
+    list-style: none;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  a {
+    font-size: 0.92rem;
+    color: var(--mist);
+
+    &:hover {
+      color: var(--foam);
+    }
+  }
+}
+
+.toc__title {
+  color: var(--mist);
+}
+
+.toc__sub {
+  padding-left: 0.9rem;
+}
+
+// Conteúdo vindo do Markdown: não passa pelo encapsulamento de estilos do componente.
+.prose ::ng-deep {
+  color: #d9e9ee;
+  font-size: 1.15rem;
+  line-height: 1.8;
+
+  > * + * {
+    margin-top: 1.4rem;
+  }
+
+  h2,
+  h3 {
+    scroll-margin-top: 2rem;
+    color: var(--foam);
+    font-family: var(--header-font);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  h2 {
+    margin-top: 3.25rem;
+    font-size: 2.1rem;
+  }
+
+  h3 {
+    margin-top: 2.25rem;
+    font-size: 1.45rem;
+  }
+
+  strong {
+    color: var(--glow);
+    font-weight: 500;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.4rem;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  li::marker {
+    color: var(--glow);
+  }
+
+  a {
+    color: var(--glow);
+    text-decoration: underline;
+  }
+}
+
+.related {
+  padding-top: 3rem;
+  padding-bottom: 5rem;
+
+  .section__header {
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+  }
+}
+
+.related__grid {
+  list-style: none;
+  display: grid;
+  gap: 2.5rem 2rem;
+
+  @media (width > 640px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

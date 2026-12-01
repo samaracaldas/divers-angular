@@ -1,0 +1,62 @@
+.filters {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.filters__search {
+  position: relative;
+  max-width: 420px;
+
+  app-icon {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--mist);
+    pointer-events: none;
+  }
+
+  input {
+    width: 100%;
+    padding: 0.75rem 0.9rem 0.75rem 2.6rem;
+    font: inherit;
+    color: var(--white);
+    background: rgb(238 250 248 / 0.06);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+
+    &:focus-visible {
+      outline: 2px solid var(--glow);
+      outline-offset: 1px;
+    }
+  }
+}
+
+.filters__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.grid {
+  list-style: none;
+  display: grid;
+  gap: 1.5rem;
+
+  @media (width > 640px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (width > 1000px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding: 3rem 0;
+  color: var(--text-light);
+}

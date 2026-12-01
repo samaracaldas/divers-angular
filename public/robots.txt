@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://divers-angular.vercel.app/sitemap.xml

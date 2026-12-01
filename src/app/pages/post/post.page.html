@@ -1,0 +1,46 @@
+@let m = meta();
+<article class="post">
+  <header class="post__head">
+    <div class="post__intro">
+      <a class="post__back" routerLink="/blog"><app-icon name="arrow-left" /> Todos os posts</a>
+      <a class="eyebrow post__category" routerLink="/blog" [queryParams]="{ categoria: m.category }">{{ category() }}</a>
+      <h1 class="post__title">{{ m.title }}</h1>
+      <p class="post__lead">{{ m.description }}</p>
+      <p class="post__meta">
+        <span><app-icon name="calendar" /> <time [attr.datetime]="m.date">{{ date() }}</time></span>
+        <span><app-icon name="time" /> {{ m.readingMinutes }} min de leitura</span>
+      </p>
+    </div>
+    <picture class="post__cover arch">
+      <source [srcset]="'assets/images/' + m.cover + '.webp'" type="image/webp" />
+      <img [src]="'assets/images/' + m.cover + '.jpg'" alt="" width="800" height="1000" fetchpriority="high" />
+    </picture>
+  </header>
+
+  <div class="post__layout">
+    @if (post().body.toc.length > 2) {
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title" class="eyebrow toc__title">Neste post</h2>
+        <ol>
+          @for (item of post().body.toc; track item.id) {
+            <li [class.toc__sub]="item.level === 3">
+              <a [routerLink]="[]" [fragment]="item.id">{{ item.text }}</a>
+            </li>
+          }
+        </ol>
+      </nav>
+    } @else {
+      <div></div>
+    }
+    <div class="prose" [innerHTML]="html()"></div>
+  </div>
+</article>
+
+<aside class="related" aria-labelledby="related-title">
+  <h2 id="related-title" class="section__header">Leia também</h2>
+  <ul class="related__grid">
+    @for (p of related(); track p.slug) {
+      <li><app-post-card [post]="p" /></li>
+    }
+  </ul>
+</aside>

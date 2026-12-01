@@ -1,0 +1,37 @@
+<nav class="nav" aria-label="Principal">
+  <a routerLink="/" class="logo nav__logo">The <em>Dive</em></a>
+
+  <button
+    class="nav__toggle"
+    type="button"
+    aria-controls="nav-links"
+    [attr.aria-expanded]="open()"
+    [attr.aria-label]="open() ? 'Fechar menu' : 'Abrir menu'"
+    (click)="toggle()"
+  >
+    <app-icon [name]="open() ? 'close' : 'menu'" />
+  </button>
+
+  <ul id="nav-links" class="nav__links" [class.nav__links--open]="open()">
+    <li>
+      <a routerLink="/blog" routerLinkActive="is-active" ariaCurrentWhenActive="page"
+         [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'ignored', fragment: 'ignored', matrixParams: 'ignored' }">
+        Blog
+      </a>
+    </li>
+    <li>
+      <a routerLink="/blog" [queryParams]="{ categoria: 'equipamentos' }">Equipamentos</a>
+    </li>
+    <li>
+      <a routerLink="/pontos" routerLinkActive="is-active" ariaCurrentWhenActive="page">Pontos de mergulho</a>
+    </li>
+  </ul>
+
+  <a class="nav__favs" routerLink="/pontos" [queryParams]="{ favoritos: 1 }">
+    <app-icon name="heart" />
+    <span>Favoritos</span>
+    @if (favorites.count()) {
+      <span class="nav__badge">{{ favorites.count() }}<span class="visually-hidden"> {{ favorites.count() === 1 ? 'salvo' : 'salvos' }}</span></span>
+    }
+  </a>
+</nav>

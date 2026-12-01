@@ -1,0 +1,83 @@
+<header class="hero">
+  <picture>
+    <source srcset="assets/images/hero.webp" type="image/webp" />
+    <img class="hero__bg" src="assets/images/hero.jpg" alt="" fetchpriority="high" decoding="async" />
+  </picture>
+  <div class="hero__content">
+    <p class="eyebrow hero__in">Um guia de mergulho</p>
+    <h1 class="hero__title hero__in" style="--hero-delay: 120ms">Prepare-se para os corais <em>e além.</em></h1>
+    <p class="hero__lead hero__in" style="--hero-delay: 240ms">
+      Técnica, equipamento e os pontos de mergulho do Brasil, do raso ao azul profundo.
+      Role a página: ela escurece como a água.
+    </p>
+    <a class="hero__scroll hero__in" routerLink="/" fragment="superficie" style="--hero-delay: 360ms">
+      Começar a descida <app-icon name="arrow-down" />
+    </a>
+  </div>
+</header>
+
+<section class="zone" id="superficie" aria-labelledby="zone-1">
+  <div class="zone__depth" appReveal>0–5 m<small>Superfície</small></div>
+  <div class="zone__text">
+    <h2 class="zone__title" id="zone-1" appReveal [revealDelay]="100">Qual o seu nível de experiência?</h2>
+    <p appReveal [revealDelay]="200">
+      O curso básico (Open Water) libera mergulhos até 18 metros; o avançado, até 30.
+      O que você precisa saber antes do primeiro curso, depois dele e quando quiser ir mais fundo.
+    </p>
+    <a class="zone__link" routerLink="/blog" [queryParams]="{ categoria: 'iniciantes' }" appReveal [revealDelay]="300">
+      Posts para iniciantes <app-icon name="arrow-right" />
+    </a>
+  </div>
+  <picture class="zone__media arch" appReveal="right">
+    <source srcset="assets/images/about1.webp" type="image/webp" />
+    <img src="assets/images/about1.jpg" alt="Pessoa mergulhando em apneia, em silhueta contra a luz da superfície"
+         width="800" height="1000" loading="lazy" decoding="async" />
+  </picture>
+</section>
+
+<section class="zone zone--flip" aria-labelledby="zone-2">
+  <div class="zone__depth" appReveal>5–18 m<small>Zona clara</small></div>
+  <picture class="zone__media arch" appReveal="left">
+    <source srcset="assets/images/about2.webp" type="image/webp" />
+    <img src="assets/images/about2.jpg" alt="Pessoa de máscara e nadadeiras nadando sobre um recife de coral"
+         width="800" height="1000" loading="lazy" decoding="async" />
+  </picture>
+  <div class="zone__text">
+    <h2 class="zone__title" id="zone-2" appReveal [revealDelay]="100">Escolha o equipamento certo</h2>
+    <p appReveal [revealDelay]="200">
+      Máscara e computador de mergulho valem a compra logo no começo; colete e regulador
+      podem esperar. O que olhar em cada peça e como cuidar dela depois do mergulho.
+    </p>
+    <a class="zone__link" routerLink="/blog" [queryParams]="{ categoria: 'equipamentos' }" appReveal [revealDelay]="300">
+      Posts sobre equipamento <app-icon name="arrow-right" />
+    </a>
+  </div>
+</section>
+
+<section class="latest" aria-labelledby="latest-title">
+  <div class="latest__head">
+    <h2 class="section__header" id="latest-title">Últimos posts</h2>
+    <a class="zone__link" routerLink="/blog">Ver todos <app-icon name="arrow-right" /></a>
+  </div>
+  <ul class="latest__grid">
+    @for (post of latest; track post.slug; let i = $index) {
+      <li appReveal [revealDelay]="i * 100"><app-post-card [post]="post" /></li>
+    }
+  </ul>
+</section>
+
+<section class="guide" aria-labelledby="guide-title" appReveal>
+  <div>
+    <p class="eyebrow">18–30 m · Azul profundo</p>
+    <h2 class="guide__title" id="guide-title">{{ siteCount }} pontos do Brasil, mês a mês</h2>
+    <p class="guide__text">
+      Mapa, temperatura da água, visibilidade e o nível exigido de cada ponto.
+      Salve os favoritos para planejar a próxima viagem.
+    </p>
+    <a class="btn-glow" routerLink="/pontos">Abrir o guia de pontos <app-icon name="arrow-right" /></a>
+  </div>
+  <figure class="guide__chart">
+    <app-temperature-chart [temps]="featured.waterTemp" [bestMonths]="featured.bestMonths" [siteName]="featured.name" />
+    <figcaption>{{ featured.name }}: água de {{ featuredRange }} ao longo do ano</figcaption>
+  </figure>
+</section>

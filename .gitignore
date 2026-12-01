@@ -43,3 +43,7 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Conteúdo gerado a partir de content/ (npm run content)
+src/app/content/generated/
+public/sitemap.xml

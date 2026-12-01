@@ -1,0 +1,56 @@
+@let s = site();
+<article class="page section__container">
+  <a class="back" routerLink="/pontos"><app-icon name="arrow-left" /> Guia de pontos</a>
+
+  <header class="head">
+    <div>
+      <p class="section__subheader">{{ s.region.toUpperCase() }}</p>
+      <h1 class="section__header">{{ s.name }}</h1>
+      <p class="page__lead">{{ s.summary }}</p>
+    </div>
+    <div class="head__actions">
+      <span class="level level--{{ s.level }}">Nível {{ level().toLowerCase() }}</span>
+      <app-favorite-button [siteId]="s.id" [siteName]="s.name" />
+    </div>
+  </header>
+
+  <dl class="facts">
+    @for (f of facts(); track f.label) {
+      <div class="fact">
+        <dt><app-icon [name]="f.icon" /> {{ f.label }}</dt>
+        <dd>{{ f.value }}</dd>
+      </div>
+    }
+  </dl>
+
+  <div class="columns">
+    <section aria-labelledby="temp-title">
+      <h2 id="temp-title" class="block-title">Temperatura da água</h2>
+      <p class="hint">Média por mês. Em destaque, os meses com as melhores condições.</p>
+      <app-temperature-chart [temps]="s.waterTemp" [bestMonths]="s.bestMonths" [siteName]="s.name" />
+    </section>
+
+    <section aria-labelledby="hl-title">
+      <h2 id="hl-title" class="block-title">Bom saber</h2>
+      <ul class="highlights">
+        @for (h of s.highlights; track h) {
+          <li>{{ h }}</li>
+        }
+      </ul>
+
+      @if (posts().length) {
+        <h2 class="block-title block-title--spaced">No blog</h2>
+        <ul class="posts">
+          @for (p of posts(); track p.slug) {
+            <li><a [routerLink]="['/blog', p.slug]">{{ p.title }} <app-icon name="arrow-right" /></a></li>
+          }
+        </ul>
+      }
+    </section>
+  </div>
+
+  <p class="disclaimer">
+    Valores médios de referência para planejar a viagem. Profundidade, correnteza e visibilidade
+    mudam com o dia: siga sempre o briefing da operadora e os limites da sua certificação.
+  </p>
+</article>

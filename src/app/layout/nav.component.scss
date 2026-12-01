@@ -1,0 +1,125 @@
+:host {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+}
+
+.nav {
+  position: relative;
+  max-width: var(--max-width);
+  margin: auto;
+  padding: 1.5rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav__logo {
+  flex: 1;
+}
+
+.nav__toggle {
+  order: 3;
+  display: grid;
+  place-items: center;
+  padding: 0.25rem;
+  font-size: 1.5rem;
+  color: var(--white);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.nav__links {
+  position: absolute;
+  top: calc(100% - 0.25rem);
+  right: 1rem;
+  width: calc(100% - 2rem);
+  max-width: 350px;
+  padding: 2rem;
+  list-style: none;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  background-color: rgb(6 36 58 / 0.96);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+
+  &--open {
+    display: flex;
+    animation: show-nav 0.2s ease-out;
+  }
+
+  a {
+    font-weight: 500;
+    color: var(--foam);
+
+    &:hover,
+    &.is-active {
+      color: var(--glow);
+    }
+  }
+}
+
+@keyframes show-nav {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+
+.nav__favs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  color: var(--foam);
+  background: rgb(238 250 248 / 0.12);
+  backdrop-filter: blur(6px);
+  font-weight: 500;
+  font-size: 0.95rem;
+
+  &:hover {
+    color: var(--glow);
+  }
+
+  > span:not(.nav__badge) {
+    display: none;
+  }
+}
+
+.nav__badge {
+  min-width: 1.4rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4rem;
+  text-align: center;
+  color: var(--abyss);
+  background: var(--glow);
+}
+
+@media (width > 768px) {
+  .nav__toggle {
+    display: none;
+  }
+
+  .nav__links {
+    position: static;
+    width: auto;
+    max-width: none;
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    background: transparent;
+    border: 0;
+  }
+
+  .nav__favs {
+    margin-left: 1.5rem;
+
+    > span:not(.nav__badge) {
+      display: inline;
+    }
+  }
+}

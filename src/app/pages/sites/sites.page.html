@@ -1,0 +1,95 @@
+<div class="page section__container">
+  <header class="page__head">
+    <p class="section__subheader">GUIA DE PONTOS</p>
+    <h1 class="section__header">Onde mergulhar no Brasil</h1>
+    <p class="page__lead">
+      Profundidade, visibilidade e temperatura da água mês a mês. Os valores são médias de referência
+      para planejar a viagem; as condições do dia quem confirma é a operadora local.
+    </p>
+  </header>
+
+  <form class="filters" [formGroup]="form" aria-label="Filtrar pontos de mergulho">
+    <div class="field">
+      <label for="f-level">Nível</label>
+      <select id="f-level" formControlName="level">
+        <option [ngValue]="null">Todos</option>
+        @for (l of levels; track l) {
+          <option [ngValue]="l">{{ levelLabels[l] }}</option>
+        }
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-month">Boa época em</label>
+      <select id="f-month" formControlName="month">
+        <option [ngValue]="null">Qualquer mês</option>
+        @for (m of months; track m.value) {
+          <option [ngValue]="m.value">{{ m.label }}</option>
+        }
+      </select>
+    </div>
+    <label class="check">
+      <input type="checkbox" formControlName="onlyFavorites" />
+      Só meus favoritos
+    </label>
+  </form>
+
+  <p class="results-count" role="status">
+    {{ results().length }} {{ results().length === 1 ? 'ponto' : 'pontos' }}
+  </p>
+
+  <div class="layout">
+    <div class="map-area">
+      <app-dive-map class="map" [sites]="results()" [(selectedId)]="selectedId" />
+      <ul class="legend" aria-label="Legenda do mapa">
+        @for (l of levels; track l) {
+          <li><span class="dot dot--{{ l }}" aria-hidden="true"></span>{{ levelLabels[l] }}</li>
+        }
+      </ul>
+
+      @if (selected(); as s) {
+        <section class="preview" aria-live="polite" [attr.aria-label]="'Ponto selecionado: ' + s.name">
+          <div>
+            <p class="preview__region">{{ s.region }} · {{ levelLabels[s.level] }}</p>
+            <h2 class="preview__name">{{ s.name }}</h2>
+            <p class="preview__facts">
+              {{ format.range(s.depth, 'm') }} de profundidade · boa época: {{ format.months(s.bestMonths) }}
+            </p>
+          </div>
+          <a class="preview__link" [routerLink]="['/pontos', s.id]">Ver ficha <app-icon name="arrow-right" /></a>
+        </section>
+      }
+    </div>
+
+    @if (results().length) {
+      <ul class="list">
+        @for (site of results(); track site.id) {
+          <li class="site" [class.site--selected]="site.id === selectedId()">
+            <div class="site__head">
+              <span class="dot dot--{{ site.level }}" aria-hidden="true"></span>
+              <h2 class="site__name"><a [routerLink]="['/pontos', site.id]">{{ site.name }}</a></h2>
+              <app-favorite-button [siteId]="site.id" [siteName]="site.name" [showLabel]="false" />
+            </div>
+            <p class="site__region">{{ site.region }} · {{ levelLabels[site.level] }}</p>
+            <dl class="site__facts">
+              <div><dt><app-icon name="depth" /> Profundidade</dt><dd>{{ format.range(site.depth, 'm') }}</dd></div>
+              <div><dt><app-icon name="eye" /> Visibilidade</dt><dd>{{ format.range(site.visibility, 'm') }}</dd></div>
+              <div><dt><app-icon name="calendar" /> Boa época</dt><dd>{{ format.months(site.bestMonths) }}</dd></div>
+            </dl>
+            <button type="button" class="site__locate" (click)="select(site.id)">
+              <app-icon name="pin" /> Mostrar no mapa
+            </button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <div class="empty">
+        @if (form.controls.onlyFavorites.value) {
+          <p>Nenhum favorito com esse filtro. Toque no coração de um ponto para salvar.</p>
+        } @else {
+          <p>Nenhum ponto com esse filtro.</p>
+        }
+        <button type="button" class="chip" (click)="clear()">Limpar filtros</button>
+      </div>
+    }
+  </div>
+</div>

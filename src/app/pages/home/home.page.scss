@@ -1,0 +1,238 @@
+// A home é uma descida: cada seção é uma faixa de profundidade.
+:host {
+  display: block;
+  padding-bottom: 6rem;
+}
+
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  max-height: 900px;
+  overflow: hidden;
+  isolation: isolate;
+
+  // A foto se dissolve na cor da água do resto da página.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(143 217 211 / 0.2) 0%, rgb(13 74 99 / 0.15) 45%, var(--shallow) 100%);
+    z-index: -1;
+  }
+
+  picture {
+    display: contents;
+  }
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.hero__content {
+  position: absolute;
+  left: max(1.5rem, calc((100% - var(--max-width)) / 2 + 1.5rem));
+  right: 1.5rem;
+  bottom: clamp(3rem, 9vh, 5.5rem);
+  max-width: 780px;
+}
+
+.hero__title {
+  margin: 0.5rem 0 1.5rem;
+  font: 300 clamp(3rem, 8.5vw, 6.5rem)/0.95 var(--header-font);
+  letter-spacing: -0.035em;
+  text-shadow: 0 2px 30px rgb(2 12 22 / 0.35);
+
+  em {
+    font-style: italic;
+  }
+}
+
+.hero__lead {
+  max-width: 470px;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: #e6f5f3;
+  text-shadow: 0 1px 12px rgb(2 12 22 / 0.5);
+}
+
+.hero__scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  font-weight: 700;
+  color: var(--glow);
+}
+
+.hero__in {
+  // Só CSS, sem esperar o JavaScript: o título é o maior elemento da primeira dobra (LCP).
+  animation: hero-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--hero-delay, 0ms) both;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+// Faixas de profundidade
+.zone {
+  max-width: var(--max-width);
+  margin: auto;
+  padding: 6rem 1.5rem;
+  display: grid;
+  gap: 2rem 3.5rem;
+  align-items: center;
+  scroll-margin-top: 2rem;
+
+  @media (width > 900px) {
+    grid-template-columns: 220px 1fr 1fr;
+    padding-right: 5rem;
+
+    &--flip .zone__media {
+      order: 0;
+    }
+
+    &--flip .zone__text {
+      order: 1;
+    }
+  }
+}
+
+.zone__depth {
+  font: 300 clamp(2.4rem, 4.2vw, 3.4rem)/1 var(--header-font);
+  white-space: nowrap;
+  color: var(--mist);
+  font-variant-numeric: tabular-nums;
+
+  small {
+    display: block;
+    margin-top: 0.75rem;
+    font: 700 0.7rem var(--body-font);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--glow);
+  }
+}
+
+.zone__title {
+  margin-bottom: 1rem;
+  font: 300 clamp(2rem, 4vw, 2.9rem)/1.08 var(--header-font);
+  letter-spacing: -0.02em;
+}
+
+.zone__text p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #d3e5ea;
+}
+
+.zone__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  font-weight: 700;
+  color: var(--glow);
+
+  app-icon {
+    transition: transform 0.3s;
+  }
+
+  &:hover app-icon {
+    transform: translateX(5px);
+  }
+}
+
+.zone__media {
+  display: block;
+  max-width: 380px;
+  width: 100%;
+  justify-self: center;
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+}
+
+.latest {
+  max-width: var(--max-width);
+  margin: auto;
+  padding: 4rem 1.5rem 6rem;
+
+  @media (width > 960px) {
+    padding-right: 5rem;
+  }
+}
+
+.latest__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+
+  .zone__link {
+    margin-top: 0;
+  }
+}
+
+.latest__grid {
+  list-style: none;
+  display: grid;
+  gap: 2.5rem 2rem;
+
+  @media (width > 768px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.guide {
+  max-width: calc(var(--max-width) - 3rem);
+  margin: 0 1.5rem;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  border-radius: 10px;
+  background: rgb(198 255 158 / 0.05);
+  border: 1px solid rgb(198 255 158 / 0.22);
+
+  @media (width > 900px) {
+    grid-template-columns: 1.05fr 1fr;
+  }
+
+  @media (width > 960px) {
+    margin: 0 5rem 0 max(1.5rem, calc((100% - var(--max-width)) / 2 + 1.5rem));
+  }
+}
+
+.guide__title {
+  margin: 0.5rem 0 1rem;
+  font: 300 clamp(2rem, 4vw, 3rem)/1.06 var(--header-font);
+  letter-spacing: -0.02em;
+}
+
+.guide__text {
+  margin-bottom: 2rem;
+  line-height: 1.65;
+  color: var(--text-light);
+}
+
+.guide__chart figcaption {
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--mist);
+}

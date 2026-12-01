@@ -1,0 +1,65 @@
+.card {
+  position: relative;
+  height: 100%;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+  transition: border-color 0.25s;
+
+  &:hover,
+  &:focus-within {
+    border-top-color: var(--glow);
+  }
+
+  h3 {
+    margin: 0.85rem 0 0.6rem;
+    font: 400 1.6rem/1.2 var(--header-font);
+    letter-spacing: -0.01em;
+  }
+}
+
+.card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  font-size: 0.85rem;
+  color: var(--mist);
+}
+
+.card__tag {
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--glow);
+}
+
+.card__desc {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--text-light);
+}
+
+// O link cobre o card inteiro, mas só o título é lido pelo leitor de tela.
+.card__link {
+  color: var(--foam);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.card:hover .card__link {
+  color: var(--glow);
+}
+
+.card:has(.card__link:focus-visible) {
+  outline: 2px solid var(--glow);
+  outline-offset: 6px;
+}
